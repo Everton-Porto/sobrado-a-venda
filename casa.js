@@ -3,7 +3,7 @@ const CASA = {
   nome: 'Sobrado à venda',
   whatsapp: '5551982324902',
   telefone: '(51) 98232-4902',
-  preco: 'R$ 680.000',
+  preco: 'R$ 640.000',
   endereco: 'R. Ivoti, 337, Nova Petrópolis, RS, 95150-000',
 
   // cenas: fotos de tela cheia, na ordem em que aparecem com a rolagem [arquivo, legenda, foco horizontal no celular]
