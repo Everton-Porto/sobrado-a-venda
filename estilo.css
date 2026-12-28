@@ -21,9 +21,9 @@ svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .link{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:600;text-underline-offset:7px;text-decoration-thickness:1px}.link svg{width:22px;height:22px;transition:transform .3s}.link:hover svg{transform:translateX(4px)}
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 34px}
 
-/* Cabeçalho: transparente sobre a capa, claro no resto */
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;height:var(--topo);padding:0 var(--g);color:#fff;transition:background .4s,color .4s}
-header.claro{background:var(--fundo);color:var(--grafite);box-shadow:0 1px 0 var(--linha)}
+/* Cabeçalho: transparente sobre a capa, com fundo no resto */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;height:var(--topo);padding:0 var(--g);transition:background .4s}
+header.claro{background:var(--fundo);box-shadow:0 1px 0 var(--linha)}
 .marca{font:300 27px/1 var(--serifa);white-space:nowrap;text-decoration:none}
 nav{position:relative;flex:1;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;font-size:15px;white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent}
@@ -31,14 +31,12 @@ nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
 nav a:hover,nav a[aria-current]{border-color:currentColor}nav a:focus-visible{outline-offset:-3px}
 .agendar{white-space:nowrap;font-weight:600;padding:10px 0;text-underline-offset:7px;text-decoration-thickness:1px}
 
-/* Capa */
-.capa{position:relative;height:100svh;min-height:540px;overflow:hidden;background:var(--grafite);color:#fff}
-.capa img{object-position:50% 18%}
-.capa picture{position:absolute;inset:0}
-.capa::after{content:'';position:absolute;inset:0;background:linear-gradient(#0f1719b8,#0f171926 24%,#0f171900 42%,#0f17198c 66%,#0f1719f2 88%)}
-.capa-texto{position:absolute;z-index:1;inset:auto var(--g) max(5vh,34px);display:flex;align-items:end;justify-content:space-between;gap:40px}
-.capa-texto p{max-width:36ch;font-size:18px;line-height:1.55;padding-bottom:10px}
-.capa h1{font-size:clamp(64px,10.4vw,190px);line-height:.86;letter-spacing:-.035em;text-align:right}
+/* Capa: a foto se desfaz no céu claro e o texto fica sobre ele */
+.capa{position:relative;height:100svh;min-height:540px;overflow:hidden;background:linear-gradient(#e9f1f6,#f7f8f7 75%)}
+.capa img{position:absolute;right:0;bottom:0;width:auto;height:min(100svh - var(--topo)*.7,60vw);max-width:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%);mask-image:linear-gradient(90deg,#0000,#000 34%)}
+.capa-texto{position:absolute;z-index:1;left:var(--g);top:calc(var(--topo) + 9svh);display:grid;gap:26px;justify-items:start}
+.capa h1{font-size:clamp(72px,min(9vw,17svh),176px);line-height:.84;letter-spacing:-.035em;color:var(--casa)}.capa h1 span{display:block}
+.capa-texto p{max-width:31ch;font-size:18px;line-height:1.55}
 
 .resumo{padding:clamp(80px,11vw,170px) var(--g);display:grid;justify-items:center;gap:clamp(44px,5vw,76px)}
 .resumo h2{max-width:17ch;text-align:center;font-size:clamp(44px,6.6vw,108px)}
@@ -133,10 +131,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px;p
 @media(max-width:1000px){.resumo ul{grid-template-columns:repeat(3,auto)}.estrutura ul{grid-template-columns:1fr 1fr}.perto{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
   body{font-size:16px;padding-bottom:74px}
-  /* No celular a foto mostra a casa inteira e o texto fica sobre cor lisa */
-  .capa{background:#0f2a2a}.capa picture{inset:0 0 auto;height:min(56svh,122vw)}.capa img{object-position:50% 0}
-  .capa::after{inset:0 0 auto;height:calc(min(56svh,122vw) + 1px);background:linear-gradient(#0f1719c4,#0f17194d 22%,#0f171900 36%,#0f2a2a00 62%,#0f2a2a)}
-  .capa-texto{flex-direction:column-reverse;align-items:start;gap:16px;bottom:100px}.capa h1{text-align:left;font-size:23vw}.capa-texto p{font-size:17px;padding:0}
   .resumo ul{grid-template-columns:1fr 1fr;gap:34px 16px}.resumo .acoes{width:100%}
   .palco figcaption{bottom:100px}
   .dupla{order:0}.dupla figure:last-child{margin-top:34px}
@@ -147,5 +141,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 60px;p
   .barra{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom,0px));background:var(--fundo);box-shadow:0 -1px 0 var(--linha)}
   .barra b{font:300 29px var(--serifa);font-variant-numeric:lining-nums}.barra .bt{padding:10px 20px}.agendar{display:none}
 }
-@media(max-width:760px) and (max-height:730px){.capa picture{height:64svh}.capa::after{height:calc(64svh + 1px)}.capa h1{font-size:14.2vw;white-space:nowrap}.capa-texto{gap:10px;bottom:92px}.capa-texto p{font-size:16px}}
+@media(max-aspect-ratio:1/1){
+  .capa img{right:-3%;width:106%;height:auto;-webkit-mask-image:none;mask-image:none}
+  .capa-texto{top:calc(var(--topo) + 2.5svh);right:var(--g);gap:16px}.capa h1{font-size:min(23vw,13svh)}.capa-texto p{max-width:36ch;font-size:clamp(16px,2.4vw,22px)}
+}
+@media(max-width:760px){.capa img{bottom:72px}.capa .bt{display:none}}
+@media(max-width:760px) and (max-height:700px){.capa h1{font-size:14.2vw;white-space:nowrap}.capa h1 span{display:inline}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
