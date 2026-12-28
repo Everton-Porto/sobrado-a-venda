@@ -1,7 +1,6 @@
 // Conteúdo da página. Para mudar preço, contato, textos, medidas ou fotos, edite só este arquivo.
 const CASA = {
   nome: 'Sobrado à venda',
-  contato: 'Dani',
   whatsapp: '5551982324902',
   telefone: '(51) 98232-4902',
   preco: 'R$ 680.000',

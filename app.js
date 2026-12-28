@@ -10,10 +10,10 @@ const img = (n, alt, extra = '') => `<img src="img/${n}-g.webp" srcset="img/${n}
 $$('.preco,.barra b').forEach(e => e.textContent = CASA.preco);
 $('#tel').textContent = CASA.telefone;
 
-// Todo botão com data-zap abre a conversa com a Dani já identificando quem chama
+// Todo botão com data-zap abre a conversa no WhatsApp já identificando quem chama
 const recado = o => o === 'corretor'
-  ? `Olá, ${CASA.contato}! Sou CORRETOR(A) e vi a página do sobrado à venda na Rua Ivoti, em Nova Petrópolis. Quero conversar sobre parceria na venda.\nNome:\nImobiliária:\nCRECI:`
-  : `Olá, ${CASA.contato}! Vi a página do sobrado à venda na Rua Ivoti, em Nova Petrópolis. Tenho interesse em COMPRAR e quero ${o === 'visita' ? 'agendar uma visita' : `falar sobre ${o}`}.`;
+  ? `Olá! Sou CORRETOR(A) e vi a página do sobrado à venda na Rua Ivoti, em Nova Petrópolis. Quero conversar sobre parceria na venda.\nNome:\nImobiliária:\nCRECI:`
+  : `Olá! Vi a página do sobrado à venda na Rua Ivoti, em Nova Petrópolis. Tenho interesse em COMPRAR e quero ${o === 'visita' ? 'agendar uma visita' : `falar sobre ${o}`}.`;
 $$('[data-zap]').forEach(b => b.href = zap(recado(b.dataset.zap)));
 
 // Menu por cômodos
@@ -35,7 +35,7 @@ $('#capitulos').innerHTML = comodos.map((c, i) => `<section class="capitulo" id=
       <p>${c.texto}</p>
       <ul class="medidas">${medidas(c)}</ul>
       <ul class="pontos">${pontos(c)}</ul>
-      <div class="acoes"><a class="link" href="#fotos-${c.id}">Ver ${c.fotos.length} fotos${ico('arrow-right')}</a><a class="link" target="_blank" rel="noopener" href="${zap(recado(`este ambiente: ${c.nome}`))}">Perguntar para a Dani${ico('message-circle')}</a></div>
+      <div class="acoes"><a class="link" href="#fotos-${c.id}">Ver ${c.fotos.length} fotos${ico('arrow-right')}</a><a class="link" target="_blank" rel="noopener" href="${zap(recado(`este ambiente: ${c.nome}`))}">Tirar dúvidas${ico('message-circle')}</a></div>
     </div>
   </div></section>`).join('');
 
@@ -107,7 +107,7 @@ const desenhar = c => {
     <div class="setas"><button id="ant" aria-label="Foto anterior">${ico('arrow-left')}</button><button id="pro" aria-label="Próxima foto">${ico('arrow-right')}</button></div></div>
   <div class="galeria" tabindex="0" aria-label="Fotos de ${c.nome}">${c.fotos.map(([f, l], k) => `<figure>${img(f, l, k > 1 ? 'loading="lazy"' : '')}<figcaption>${l}</figcaption></figure>`).join('')}</div>
   <div class="ficha sub"><div class="texto"><p class="frase">${c.chamada}</p><p>${c.texto}</p>
-    <a class="bt" target="_blank" rel="noopener" href="${zap(recado(`este ambiente: ${c.nome}`))}">${ico('message-circle')}Perguntar para a Dani</a></div>
+    <a class="bt" target="_blank" rel="noopener" href="${zap(recado(`este ambiente: ${c.nome}`))}">${ico('message-circle')}Tirar dúvidas</a></div>
     <div><ul class="medidas">${medidas(c)}</ul><ul class="pontos">${pontos(c)}</ul></div></div>
   <div class="vizinhos">${viz.map(v => `<a href="#fotos-${v.id}">${img(v.fotos[0][0], '', 'loading="lazy"')}<span>${v.nome}${ico('arrow-right')}</span></a>`).join('')}</div>`;
   const g = $('.galeria', pag), figs = $$('figure', g);
